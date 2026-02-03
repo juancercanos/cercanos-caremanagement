@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cercanos | Care Management Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0eb 100%);
+            min-height: 100vh;
+            color: #2d1628;
+        }
+        :root {
+            --orange: #de8130;
+            --tan: #a47864;
+            --deep-purple: #2d1628;
+            --blush: #e6d9d3;
+            --brown: #5a4b44;
+            --olive: #777b41;
+            --gold: #f3bf57;
+            --navy: #2f6089;
+            --purple: #652875;
+            --green: #4caf50;
+            --red: #e53935;
+        }
+        .header {
+            background: white;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(45, 22, 40, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-text { font-size: 22px; font-weight: 700; color: var(--olive); }
+        .heart-icon { color: var(--orange); font-size: 18px; }
+        .tagline { font-size: 11px; color: var(--tan); font-style: italic; }
+        .header-title { font-size: 12px; color: var(--tan); }
+        .nav-bar {
+            background: linear-gradient(135deg, var(--deep-purple) 0%, #4a2d42 100%);
+            padding: 10px 24px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .nav-label { color: rgba(255,255,255,0.7); font-size: 11px; font-weight: 500; margin-right: 8px; }
+        .nav-btn {
+            color: white;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            font-size: 13px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn:hover { background: rgba(255,255,255,0.25); transform: translateY(-1px); }
+        .nav-btn.active { background: var(--orange); box-shadow: 0 4px 12px rgba(222, 129, 48, 0.4); }
+        .view-container { width: 100%; height: calc(100vh - 100px); position: relative; }
+        .view { width: 100%; height: 100%; position: absolute; top: 0; left: 0; opacity: 0; visibility: hidden; transition: opacity 0.3s ease; }
+        .view.active { opacity: 1; visibility: visible; }
+        .view iframe { width: 100%; height: 100%; border: none; }
+        .loading-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(250, 248, 245, 0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; }
+        .loading-overlay.hidden { display: none; }
+        .spinner { width: 50px; height: 50px; border: 4px solid var(--blush); border-top-color: var(--orange); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-text { margin-top: 16px; color: var(--tan); font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-container">
+            <span class="heart-icon">❤️</span>
+            <span class="logo-text">Cercanos</span>
+            <span class="tagline">connecting care & community</span>
+        </div>
+        <div class="header-title">Care Management Platform</div>
+    </div>
+    <div class="nav-bar">
+        <span class="nav-label">Dashboard:</span>
+        <button class="nav-btn active" onclick="showView('code-selector')" id="btn-code-selector">📋 Code Selector</button>
+        <button class="nav-btn" onclick="showView('metrics')" id="btn-metrics">📊 Metrics Dashboard</button>
+    </div>
+    <div class="view-container">
+        <div id="view-code-selector" class="view active">
+            <div class="loading-overlay" id="loading-code-selector"><div class="spinner"></div><div class="loading-text">Loading Code Selector...</div></div>
+            <iframe src="https://juancercanos.github.io/cercanos-code-selector/cercanos-code-selector.html" onload="hideLoading('code-selector')" title="Code Selector"></iframe>
+        </div>
+        <div id="view-metrics" class="view">
+            <div class="loading-overlay" id="loading-metrics"><div class="spinner"></div><div class="loading-text">Loading Metrics Dashboard...</div></div>
+            <iframe src="https://juancercanos.github.io/cercanos-pages/" onload="hideLoading('metrics')" title="Metrics Dashboard"></iframe>
+        </div>
+    </div>
+    <script>
+        function showView(viewName) {
+            document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+            document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+            document.getElementById('view-' + viewName).classList.add('active');
+            document.getElementById('btn-' + viewName).classList.add('active');
+        }
+        function hideLoading(viewName) {
+            var loading = document.getElementById('loading-' + viewName);
+            if (loading) loading.classList.add('hidden');
+        }
+        function handleHash() {
+            var hash = window.location.hash.replace('#', '');
+            if (hash === 'metrics') showView('metrics');
+            else showView('code-selector');
+        }
+        window.addEventListener('hashchange', handleHash);
+        handleHash();
+    </script>
+</body>
+</html>
